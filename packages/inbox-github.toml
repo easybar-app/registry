@@ -1,7 +1,7 @@
 entry_version = 1
 name = "inbox-github"
 kind = "widget"
-latest = "0.5.6"
+latest = "0.5.8"
 description = "GitHub notifications and pull-request actions in EasyBar's native inbox."
 categories = ["developer-tools", "inbox", "notifications"]
 
@@ -72,3 +72,13 @@ sha256 = "278ef74cc92418cb59c6278ab8c6c75e3bd9d726a537f97cf52ba964db758bba"
 version = "0.5.6"
 archive = "https://github.com/easybar-app/widgets/releases/download/inbox-github-v0.5.6/inbox-github-0.5.6.tar.gz"
 sha256 = "05f1e9523ce2f646ed51df9e2d35a553aab26f452431a560703e72a7ef31f852"
+
+[[versions]]
+version = "0.5.7"
+archive = "https://github.com/easybar-app/widgets/releases/download/inbox-github-v0.5.7/inbox-github-0.5.7.tar.gz"
+sha256 = "f266ed623e9ed12f571e505475f8e1844de8f82bf4de8446efb52778376951dd"
+
+[[versions]]
+version = "0.5.8"
+archive = "https://github.com/easybar-app/widgets/releases/download/inbox-github-v0.5.8/inbox-github-0.5.8.tar.gz"
+sha256 = "6e690754277677d18e890bad1c6de1785897ca3b4fed71599223a155c14e5359"

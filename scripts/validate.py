@@ -83,14 +83,19 @@ def validate_versions(name: str, entry: dict) -> None:
         raise ValueError(f"{name}: versions must contain at least one release")
 
     seen: set[str] = set()
+    previous = None
     for release in versions:
         if not isinstance(release, dict):
             raise ValueError(f"{name}: invalid version entry")
         version = release.get("version")
-        if SemanticVersion.parse(version) is None:
+        parsed = SemanticVersion.parse(version)
+        if parsed is None:
             raise ValueError(f"{name}: invalid release version")
         if version in seen:
             raise ValueError(f"{name}: duplicate release version: {version}")
+        if previous is not None and parsed <= previous:
+            raise ValueError(f"{name}: versions must be in ascending order")
+        previous = parsed
         seen.add(version)
 
         expected_archive = (
@@ -105,6 +110,8 @@ def validate_versions(name: str, entry: dict) -> None:
 
     if entry["latest"] not in seen:
         raise ValueError(f"{name}: latest version is missing from versions")
+    if entry["latest"] != versions[-1]["version"]:
+        raise ValueError(f"{name}: latest must identify the highest published version")
 
 
 def validate_source_manifest(name: str, entry: dict, package: dict) -> bool:

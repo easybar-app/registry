@@ -36,6 +36,30 @@ def source_manifest(version: str = "1.2.3") -> dict:
     }
 
 
+class VersionHistoryTests(unittest.TestCase):
+    def release(self, version: str) -> dict:
+        return {
+            "version": version,
+            "archive": f"https://github.com/easybar-app/widgets/releases/download/demo-v{version}/demo-{version}.tar.gz",
+            "sha256": "a" * 64,
+        }
+
+    def test_semantic_order_and_latest(self) -> None:
+        entry = registry_entry("1.0.10")
+        entry["versions"] = [self.release("1.0.9"), self.release("1.0.10")]
+        registry_validate.validate_versions("demo", entry)
+
+        entry["latest"] = "1.0.9"
+        with self.assertRaisesRegex(ValueError, "highest published version"):
+            registry_validate.validate_versions("demo", entry)
+
+    def test_rejects_descending_versions(self) -> None:
+        entry = registry_entry("1.2.3")
+        entry["versions"] = [self.release("1.2.3"), self.release("1.2.3-beta")]
+        with self.assertRaisesRegex(ValueError, "ascending order"):
+            registry_validate.validate_versions("demo", entry)
+
+
 class SourceManifestValidationTests(unittest.TestCase):
     def test_equal_source_is_published_latest(self) -> None:
         self.assertTrue(
